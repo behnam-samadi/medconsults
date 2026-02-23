@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ورود به حساب کاربری | دکتر شهرام صمدی{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="text-center mb-4">
+            <div class="mb-3" style="font-size: 3rem; color: var(--medical-blue);">
+                <i class="bi bi-shield-lock"></i> 🔓
+            </div>
+            <h2 class="fw-bold" style="color: var(--dark-navy);">ورود به سامانه</h2>
+            <p class="text-muted">خوش آمدید! لطفاً وارد حساب خود شوید</p>
+        </div>
+
+        <form method="post" class="needs-validation">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                {% for field in form %}
+                    <div class="form-group mb-3">
+                        <label class="form-label fw-bold small text-secondary">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <div class="text-danger small mt-1">⚠️ {{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                    <label class="form-check-label small text-muted" for="rememberMe">
+                        مرا به خاطر بسپار
+                    </label>
+                </div>
+                <a href="#" class="small text-decoration-none" style="color: var(--medical-blue);">فراموشی رمز عبور؟</a>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-medical w-100 py-3 shadow-sm">
+                    ورود به پنل کاربری
+                </button>
+            </div>
+        </form>
+
+        <hr class="my-4 opacity-25">
+
+        <div class="text-center">
+            <p class="text-muted">هنوز عضو نشده‌اید؟ 
+                <a href="{% url 'register' %}" class="text-decoration-none fw-bold" style="color: var(--medical-blue);">
+                    ایجاد حساب جدید
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* استایل اختصاصی برای فیلدها جهت هماهنگی با قالب پزشکی */
+    input[type="text"], 
+    input[type="password"], 
+    input[type="email"] {
+        display: block;
+        width: 100%;
+        padding: 12px 15px;
+        font-size: 0.95rem;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 12px;
+        background-color: #f8fafc;
+        transition: all 0.3s ease;
+    }
+
+    input:focus {
+        border-color: var(--medical-blue);
+        background-color: #fff;
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+    }
+
+    /* استایل برای چک‌باکس */
+    .form-check-input:checked {
+        background-color: var(--medical-blue);
+        border-color: var(--medical-blue);
+    }
+</style>
+{% endblock %}

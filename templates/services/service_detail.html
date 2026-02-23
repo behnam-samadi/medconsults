@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{{ service.title }}</h2>
+
+<p class="mt-3">{{ service.description }}</p>
+
+<hr>
+
+{% if user.is_authenticated %}
+  <a class="btn btn-success">
+    درخواست این خدمت
+  </a>
+{% else %}
+  <p>
+    برای ثبت درخواست
+    <a href="{% url 'login' %}">وارد شوید</a>
+  </p>
+{% endif %}
+{% endblock %}
