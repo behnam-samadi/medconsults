@@ -1,40 +1,23 @@
-from django.shortcuts import render
-from django.http import Http404  # Correct way to raise 404 in Django
-
-# تعریف خدمات به صورت ثابت
-SERVICES_DATA = [
-    {
-        'title': 'مشاوره پیش از جراحی',
-        'description': 'ارزیابی تخصصی وضعیت فیزیکی و آزمایش های لازم قبل از عمل جراحی.',
-        'slug': 'pre-surgery',
-        'icon': '✚'
-    },
-    {
-        'title': 'مشاوره اختلالات خواب',
-        'description': 'تشخیص و درمان بی‌خوابی، آپنه خواب و خستگی‌های مزمن روزانه.',
-        'slug': 'sleep-disorders',
-        'icon': '🌙'
-    },
-    {
-        'title' : 'عنوان آزمایشی ',
-        'description': 'توضیح آزمایشی',
-        'slug' : 'test'
-    },
-
-
-    # می‌توانید هر تعداد خدمت دیگر که خواستید اینجا اضافه کنید
-]
-
+from django.shortcuts import render, get_object_or_404
+from .models import Service
+from services.handlers.registry import SERVICE_HANDLERS
 
 def service_list(request):
-    return render(request, 'services/service_list.html', {'services': SERVICES_DATA})
+    services = Service.objects.filter(is_active=True)
+    return render(request, 'services/service_list.html', {'services': services})
 
 
 def service_detail(request, slug):
-    # پیدا کردن خدمت مورد نظر بر اساس اسلاگ در لیست ثابت
-    service = next((item for item in SERVICES_DATA if item['slug'] == slug), None)
+    service = get_object_or_404(Service, slug=slug, is_active=True)
 
-    if service:
-        return render(request, 'services/service_detail.html', {'service': service})
-    else:
-        raise Http404("Service not found")  # Django way to raise 404
+    handler = SERVICE_HANDLERS.get(service.slug)
+
+    if handler:
+        context = handler.handle(request, service)
+        return render(request, handler.template_name, context)
+
+    return render(
+        request,
+        'services/service_detail.html',
+        {'service': service}
+    )

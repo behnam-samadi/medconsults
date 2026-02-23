@@ -1,0 +1,11 @@
+<h2>{{ service.title }}</h2>
+
+<p>{{ service.description }}</p>
+
+{% if service.descriptions.all %}
+<ul>
+    {% for item in service.descriptions.all %}
+        <li>{{ item.text }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
